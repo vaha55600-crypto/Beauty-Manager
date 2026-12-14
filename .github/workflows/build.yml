@@ -39,6 +39,11 @@ jobs:
           mkdir source
           unzip -q Beauty_Manager_Offline_Project.zip -d source
 
+      - name: Update Android target SDK
+        run: |
+          sed -i 's/targetSdk 28/targetSdk 35/' source/app/build.gradle
+          grep targetSdk source/app/build.gradle
+
       - name: Build APK
         run: gradle -p source assembleDebug
 
